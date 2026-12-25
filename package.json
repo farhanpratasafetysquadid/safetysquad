@@ -1,0 +1,22 @@
+{
+  "name": "safetysquad-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SafetySquad.id HSE animated explainers",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:ss006": "remotion render src/index.ts SS006 out/SS-006_Keep_This_Door_Closed.mp4 --codec h264",
+    "build": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.323",
+    "remotion": "4.0.323",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.0.8",
+    "@types/react-dom": "19.0.3",
+    "typescript": "5.7.3"
+  }
+}
