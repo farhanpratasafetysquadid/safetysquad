@@ -1,0 +1,33 @@
+name: Render SS-006
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm install
+      - name: Check required voice-over
+        run: |
+          test -f public/audio/ss006-vo.wav || (echo "Missing public/audio/ss006-vo.wav. Upload the approved 53.07s WAV first." && exit 1)
+      - name: Render SS-006
+        run: npm run render:ss006
+      - name: Upload MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: SS-006-Preview
+          path: out/SS-006_Keep_This_Door_Closed.mp4
+          retention-days: 7
