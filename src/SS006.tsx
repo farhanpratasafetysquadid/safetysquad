@@ -1,6 +1,8 @@
 import React from 'react';
 import {
   AbsoluteFill,
+  Audio,
+  staticFile,
   Easing,
   interpolate,
   spring,
@@ -105,6 +107,7 @@ export const SS006: React.FC = () => {
   const endCard = seconds >= 46;
   return (
     <AbsoluteFill style={{background: C.ink, opacity: sceneOpacity, color: C.white, fontFamily: 'Arial, sans-serif'}}>
+      <Audio src={staticFile('/audio/ss006-vo.wav')} />
       <Hallway frame={frame} />
       <Brand />
       {seconds < 15 && <Door frame={frame} />}
